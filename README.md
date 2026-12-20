@@ -2,11 +2,11 @@
   <img src="docs/logo.svg" width="88" height="88" alt="薯格快报">
 </p>
 
-<h1 align="center">薯格快报 · 小红书发布助手</h1>
+<h1 align="center">薯格快报 · 小红书发布助手与小红书 MCP</h1>
 
 <p align="center">
-  AI 写文配图、本机扫码发布、定时发布、自动运营<br>
-  网页版和 Windows 桌面版，账号同一套
+  让豆包、ChatGPT、Claude、Cursor 帮你把对话写成小红书笔记，存草稿或定时发布。<br>
+  网页版 AI 写文配图，Windows 桌面版扫码登录、本机发布。
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
   <a href="https://sgkb.yunqingkeji.site"><img src="https://img.shields.io/badge/网页版-打开即用-10b981" alt="网页版"></a>
   <a href="https://yunqingkeji.site/docs/quick-start"><img src="https://img.shields.io/badge/文档-5%20分钟上手-6366f1" alt="文档"></a>
   <img src="https://img.shields.io/badge/桌面版-Windows%2010%2F11-0ea5e9" alt="Windows">
-  <img src="https://img.shields.io/badge/当前版本-v1.2.10-111827" alt="版本">
+  <img src="https://img.shields.io/badge/当前版本-v1.2.20-111827" alt="版本">
 </p>
 
 <p align="center">
@@ -23,7 +23,11 @@
   <a href="https://xhs-1343023899.cos.ap-beijing.myqcloud.com/releases/latest/xhs-portable.exe"><b>下载打开即用版</b></a>
   ·
   <a href="https://sgkb.yunqingkeji.site"><b>打开网页版</b></a>
+  ·
+  <a href="#小红书-mcp-接入"><b>3 步接入 MCP</b></a>
 </p>
+
+> **接入 MCP 后，试试对 AI 说**「帮我写一篇杭州周末骑行的小红书攻略，从西湖出发，列出沿途三个拍照点。检查一下用词，用薯格快报存到草稿箱。」
 
 > 本仓库是产品介绍页，**不含源码**。安装包走官网 CDN，不放在 GitHub 上。
 
@@ -36,6 +40,44 @@
 - **网页版**：浏览器就能写文、配图、买套餐
 - **桌面版**：Windows 安装后，登录小红书和发布都在本机完成
 - 网页版要发笔记时，再打开本机助手即可；两边用同一个手机号
+
+## 小红书 MCP 接入
+
+薯格快报提供远程 **MCP Server**（Model Context Protocol）。接入后，你可以在常用的 AI 助手里写小红书文案、做合规预审、存草稿，确认内容后再让助手安排发布。
+
+Shuge’s **Xiaohongshu MCP server (XHS MCP)** lets AI assistants save drafts, schedule image or video posts, and check publishing results. The Windows app publishes from your computer.
+
+### 怎么用 AI 自动发小红书？
+
+1. 下载 [Windows 安装版](https://xhs-1343023899.cos.ap-beijing.myqcloud.com/releases/latest/xhs-setup.exe) 或 [打开即用版](https://xhs-1343023899.cos.ap-beijing.myqcloud.com/releases/latest/xhs-portable.exe)，用手机号登录薯格快报，再扫码登录小红书。
+2. 打开 **设置 → MCP 接入 → 新增密钥**，首次试用选「仅存入草稿」，依次点击「生成接入密钥」和「复制 JSON 配置」。密钥只显示一次，请妥善保存。
+3. 在 AI 助手的 **MCP 服务器设置**中粘贴配置，保存并刷新工具列表。看到薯格工具后，试试页首的杭州骑行攻略指令，到默认的「MCP 草稿」分组查看结果。
+
+使用豆包、千问、ChatGPT、Claude、Cursor、Windsurf、WorkBuddy 或小龙虾 AI 时，请确认当前版本支持远程 MCP 和 Bearer 认证。若客户端需要分项填写，按下表配置。
+
+| 配置项 | 填写内容 |
+| --- | --- |
+| 服务名称 | `shuge` |
+| MCP Server URL | `https://api.yunqingkeji.site/api/mcp` |
+| 请求头 `Authorization` | `Bearer <你的接入密钥>` |
+
+### 从草稿到定时发布，可以这样问
+
+「仅存入草稿」适合先审稿。想让助手立即发布或定时发布，请把密钥权限改为 **「草稿与自动发布」**。发布时请保持电脑唤醒、桌面版运行、小红书账号在线。
+
+| 使用场景 | 发给 AI 助手的指令 |
+| --- | --- |
+| 小红书图文笔记 | 把这 6 张照片配到杭州攻略里，西湖日落那张做封面，更新原草稿。 |
+| 多账号定时发布 | 用「周末旅行」账号，把这篇攻略排到明晚 8 点发布。 |
+| 批量排期 | 先查下周的定时队列，把这三篇草稿接在最后一篇之后，每天晚上 8 点发一篇。 |
+| 修改发布时间 | 杭州攻略改到周六上午 10 点发，其他笔记时间不变。 |
+| 视频发布与结果查询 | 把这条骑行视频发到「周末旅行」账号，发完帮我查一下发布结果。 |
+
+每篇可上传 **1–9 张图片或 1 个视频**。常用的语气、禁用词和固定话题可以保存为云端写作规则，按账号生效，换个 AI 助手也能沿用。
+
+通过 MCP 存草稿、立即发布或定时发布，**每次提交扣 5 积分**。同一任务只扣一次，创建失败自动退还。
+
+[查看小红书 MCP 功能介绍](https://yunqingkeji.site/xiaohongshu-mcp/) · [查看 MCP 接入教程](https://yunqingkeji.site/docs/mcp/)
 
 ## 下载
 
